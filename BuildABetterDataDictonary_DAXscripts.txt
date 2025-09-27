@@ -1,0 +1,37 @@
+/// Generate DAX tables with all available fields
+Model_Tables = INFO.VIEW.TABLES()
+Model_Measures = INFO.VIEW.MEASURES()
+Model_Columns = INFO.VIEW.COLUMNS()
+Model_Relationships = INFO.VIEW.RELATIONSHIPS()
+
+/// Selected Columns DAX table code blocks
+ModelTables = 
+SELECTCOLUMNS(
+	INFO.VIEW.TABLES(),
+	"Home table", [Name],
+	"Description", [Description],
+	"DAX Formula", [Expression],
+	[IsHidden]
+)
+
+ModelMeasures = 
+SELECTCOLUMNS(
+	INFO.VIEW.MEASURES(),
+	"Home table", [Table],
+	"Measure", [Name],
+	"Description", [Description],
+	"DAX formula", [Expression],
+	[State]
+)
+
+ModelColumns = 
+SELECTCOLUMNS(
+	INFO.VIEW.COLUMNS(),
+	"Home table", [Table],
+	"Column", [Name],
+	"Data type", [DataType],
+	"Column type", [Type],
+	"Description", [Description],
+	"DAX formula", [Expression],
+	[IsHidden]
+)
